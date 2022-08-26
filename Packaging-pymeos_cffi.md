@@ -1,6 +1,6 @@
 This page lists all the things that must be done after a MEOS library update in order to update PyMEOS accordingly:
 - If there has been an API change, start in [Step 1](#1-update-custom-header-file)
-- Otherwise, start in [Step 4](#4-build-package)
+- Otherwise, start in [Step 5](#5-build-package)
 
 ## 1. Update custom header file
 Update the custom `meos.h` header file to get the last changes by running the `build_header.py` script:
@@ -24,7 +24,11 @@ python3 ./pymeos_cffi/builder/build_pymeos_functions.py
 ```
 After finishing, take a look at the generated functions to check there hasn't been any error and that no function is missing. Errors in this wrapper generation will show in the resulting file rather than the exit code.
 
-## 4. Build package
+## 4. Update Package version number
+In the `pyproject.toml` file, update the version number in `version=X.Y.Z` so it won't conflict with the existing ones.  
+You won't be able to publish a package with the same version number as an existing one.
+
+## 5. Build package
 To build the package, run the build python package:
 ```console
 python3 -m build
@@ -52,7 +56,7 @@ docker run --rm -ti -v /home/diviloper/MobilityDB/PyMEOS:/PyMEOS -v /home/divilo
 ```
 The docker image will generate manylinux wheels for CPython versions 3.7 to 3.11 and PyPy version 3.7 to 3.9.
 
-## 5. Upload
+## 6. Upload
 To upload the build package into PyPi, you can run twine:
 ```console
 python3 -m twine upload <path-to-file-to-upload>
@@ -63,5 +67,5 @@ python3 -m twine upload dist/*
 ```
 It will ask for the credentials before uploading the distributions to PyPi.  
 
-## 6. Congratulate yourself
+## 7. Congratulate yourself
 🎉🎉🎉 You have uploaded a new version of `pymeos_cffi` 🎉🎉🎉 
