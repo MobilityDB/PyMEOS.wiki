@@ -1,8 +1,7 @@
-# Index
-* [PyMEOS Architecture][architecture]
-  * [PyMEOS Architecture][cffi]
-  * [PyMEOS Architecture][cffiw]
-  * [PyMEOS Architecture][outer]
+## [PyMEOS Architecture][architecture]
+### [PyMEOS Architecture][cffi]
+### [PyMEOS Architecture][cffiw]
+### [PyMEOS Architecture][outer]
 
 [architecture]: https://github.com/MobilityDB/PyMEOS/wiki/PyMEOS-Architecture
 [cffi]: https://github.com/MobilityDB/PyMEOS/wiki/CFFI
