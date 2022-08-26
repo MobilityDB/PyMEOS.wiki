@@ -90,3 +90,11 @@ To register a function parameter as result, add an entry in the `result_paramete
 > - Modify the `is_result_parameter` function in `build_pymeos_functions.py` (leaving only the return statement that checks the dictionary).
 > - Add all result parameters that satisfied these conditions in the `result_parameters` dictionary.
 > - Remove this message
+
+### Custom modifications
+There are some cases when the previous modifications are not what is needed and further customization is needed to properly wrap a function. For example, a parameter that is supposed to be an array but it's declared as a pointer (parameters with double pointer types `**` are cast as arrays properly) and input/output parameters.  
+For these cases, you can define a custom function to perform the necessary changes and add an entry in the `function_modifiers` dictionary with the format `(function name, modifier function)`.  
+For sake of organization and clarity, these modifier functions should be declared in the file `build_pymeos_functions_modifiers.py`, and should be named after the function they modify appending `_modifier` at the end (e.g. the modifier of the function `timestampset_make` should be named `timestampset_make_modifier`).  
+When called, the function will be passed a string containing the wrapper function generated, and it must return a string with the modified wrapper. The returned string will be written instead of the generated wrapper in the `functions.py` file.  
+
+If necessary, TODO notes can be added to a wrapper function by adding an entry in the `function_notes` dictionary with the format `(function name, message)` (the message will be prepended with `TODO: `).
