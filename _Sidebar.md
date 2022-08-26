@@ -9,4 +9,4 @@
 [architecture]: https://github.com/MobilityDB/PyMEOS/wiki/PyMEOS-Architecture
 [cffi]: https://github.com/MobilityDB/PyMEOS/wiki/CFFI
 [cffiw]: https://github.com/MobilityDB/PyMEOS/wiki/CFFI-Wrapper
-[packaging]: https://github.com/MobilityDB/PyMEOS/wiki/Packaging
+[packaging]: https://github.com/MobilityDB/PyMEOS/wiki/Packaging-pymeos_cffi
