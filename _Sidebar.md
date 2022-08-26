@@ -1,8 +1,8 @@
-# [PyMEOS CFFI Wrappers]
+# PyMEOS CFFI Wrappers
 [Overview][architecture]  
 [CFFI][cffi]  
 [CFFI Wrapper][cffiw]  
-# [Packaging]
+# Packaging
 [Building pymeos_cffi][packaging]
 
 
