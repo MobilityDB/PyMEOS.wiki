@@ -1,6 +1,7 @@
 PyMEOS is a python library that wraps the [MEOS C Library](https://libmeos.org/) providing a set of Python classes that provides all functionality provided by MEOS (well, not really right now, but WIP).
 
 PyMEOS has a 3-layer wrapper architecture with MEOS at its core.  
+![PyMEOS 3-Layer Architecture](https://github.com/MobilityDB/PyMEOS/blob/master/doc/images/PyMEOS%20Layer%20Architecture.png)
 The wrappers are divided into two different packages:
 - [PyMEOS CFFI Package](https://pypi.org/project/pymeos_cffi/)  
   Contains the two inner wrappers that exposes MEOS functionality.
