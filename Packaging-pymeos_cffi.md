@@ -61,3 +61,7 @@ If you want to upload everything in the `dist/` folder, run:
 ```console
 python3 -m twine upload dist/*
 ```
+It will ask for the credentials before uploading the distributions to PyPi.  
+
+## 6. Congratulate yourself
+🎉🎉🎉 You have uploaded a new version of `pymeos_cffi` 🎉🎉🎉 
