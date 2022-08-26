@@ -46,7 +46,7 @@ def periodset_timestamps(ps: 'const PeriodSet *', count: int) -> 'TimestampTz *'
     ps_converted = _ffi.cast('const PeriodSet *', ps)
     count = _ffi.cast('int *', count)
     result = _lib.periodset_timestamps(ps_converted, count)
-    return result if result != _ffi.NULL else None
+    return result if result != _ffi.NULL else NoneZ
 # Wrapper with output parameter
 def periodset_timestamps(ps: 'const PeriodSet *') -> "Tuple['TimestampTz *', 'int']":
     ps_converted = _ffi.cast('const PeriodSet *', ps)
@@ -54,5 +54,39 @@ def periodset_timestamps(ps: 'const PeriodSet *') -> "Tuple['TimestampTz *', 'in
     result = _lib.periodset_timestamps(ps_converted, count)
     return result if result != _ffi.NULL else None, count[0]
 ```
-To register a function parameter as output, add an entry in the `output_parameters` dictionary in `build_pymeos_functions.py` with the format `(function name, parameter name)`.
+To register a function parameter as output, add an entry in the `output_parameters` dictionary in `build_pymeos_functions.py` with the format `(function name, parameter name)`.  
+> ⚠️ All parameters that end with `_out` or that are pointer parameters named `count` are considered output parameters.  
+> If at some point this behaviour is no longer desired, the following should be done:
+> - Modify the `is_output_parameter` function in `build_pymeos_functions.py` (leaving only the return statement that checks the dictionary).
+> - Add all output parameters that satisfied these conditions in the `output_parameters` dictionary.
+> - Remove this message
+
 > ⚠️ When having input/output parameters, you'll have to add a custom modification (see [below](#custom-modifications))
+
+### Result Parameters
+Result parameters are similar to output parameters, but they differ in that they replace the actual returned object of the functions, instead of just being added to it:
+```python
+# Normal wrapper generated
+def tfloat_value_at_timestamp(temp: 'const Temporal *', t: int, strict: bool, result: float) -> 'bool':
+    temp_converted = _ffi.cast('const Temporal *', temp)
+    t_converted = _ffi.cast('TimestampTz', t)
+    result_converted = _ffi.cast('double *', result)
+    result = _lib.tfloat_value_at_timestamp(temp_converted, t_converted, strict, result_converted)
+    return result if result != _ffi.NULL else None
+
+# Wrapper with result parameter
+def tfloat_value_at_timestamp(temp: 'const Temporal *', t: int, strict: bool) -> 'double':
+    temp_converted = _ffi.cast('const Temporal *', temp)
+    t_converted = _ffi.cast('TimestampTz', t)
+    out_result = _ffi.new('double *')
+    result = _lib.tfloat_value_at_timestamp(temp_converted, t_converted, strict, out_result)
+    if result:
+        return out_result[0] if out_result[0] != _ffi.NULL else None
+    raise Exception(f'C call went wrong: {result}')
+```
+To register a function parameter as result, add an entry in the `result_parameters` dictionary in `build_pymeos_functions.py` with the format `(function name, parameter name)`.  
+> ⚠️ All parameters named `result` are considered result parameters.  
+> If at some point this behaviour is no longer desired, the following should be done:
+> - Modify the `is_result_parameter` function in `build_pymeos_functions.py` (leaving only the return statement that checks the dictionary).
+> - Add all result parameters that satisfied these conditions in the `result_parameters` dictionary.
+> - Remove this message
