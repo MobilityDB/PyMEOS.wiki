@@ -31,14 +31,16 @@ python3 -m build
 ```
 If everything goes smoothly, two files will have been generated:
 - `pymeos_cffi-X.Y.Z.tar.gz` for source distributions
-- `pymeos_cffi-X.Y.Z-<architecture-and-version-tags>.whl` for wheel (pre-built) distributions
+- `pymeos_cffi-X.Y.Z-<architecture-and-version-tags>.whl` for wheel (pre-built) distributions  
 
-If you are on a linux machine, you won't be able to upload the generated wheel. To do that, you have to convert it first into a manylinux wheel. To do that, you can use the docker image provided in the docker directory.  
+To only generate one of the files, you can pass the flags `--sdist` to generate only the `tar.gz` file, or `--wheel` to generate only the `.whl` file.
+
+If you are on a linux machine, you won't be able to upload the generated wheel without converting it first into a manylinux wheel. You can do that using the docker image provided in the docker directory.  
 First, build the image and give it a name:
 ```console
 docker build -t pymeos/builder --no-cached ./docker
 ```
-> ⚠️ If you have a previous version of this docker image created, changes in the MEOS repo will go unnoticed and the image won't be recreated. That's why the `--no-cached` flag is necessary
+> ⚠️ If you have a previous version of this docker image created, changes in the MEOS repo will go unnoticed and the image won't be recreated. That's why the `--no-cached` flag is necessary in the build command.
 
 Now, run it to generate the wheels:
 ```console
@@ -48,6 +50,14 @@ For example:
 ```console
 docker run --rm -ti -v /home/diviloper/MobilityDB/PyMEOS:/PyMEOS -v /home/diviloper/MobilityDB/PyMEOS/pymeos_cffi/dist:/wheelhouse pymeos/builder
 ```
-The docker image will generate several manylinux wheels for CPython versions 3.7 to 3.11 and PyPy version 3.7 to 3.9.
+The docker image will generate manylinux wheels for CPython versions 3.7 to 3.11 and PyPy version 3.7 to 3.9.
 
 ## 5. Upload
+To upload the build package into PyPi, you can run twine:
+```console
+python3 -m twine upload <path-to-file-to-upload>
+```
+If you want to upload everything in the `dist/` folder, run:
+```console
+python3 -m twine upload dist/*
+```
