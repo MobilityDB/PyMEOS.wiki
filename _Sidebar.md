@@ -1,4 +1,4 @@
-## [PyMEOS Architecture][architecture]
+# [PyMEOS Architecture][architecture]
 [Overview][architecture]  
 [CFFI][cffi]  
 [CFFI Wrapper][cffiw]  
