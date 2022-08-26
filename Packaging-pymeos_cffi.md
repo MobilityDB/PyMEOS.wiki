@@ -67,5 +67,5 @@ python3 -m twine upload dist/*
 ```
 It will ask for the credentials before uploading the distributions to PyPi.  
 
-## 7. Congratulate yourself
+## 7. Congratulate yourself 🥳 
 🎉🎉🎉 You have uploaded a new version of `pymeos_cffi` 🎉🎉🎉 
