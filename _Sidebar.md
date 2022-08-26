@@ -3,8 +3,8 @@
 [CFFI][cffi]  
 [CFFI Wrapper][cffiw]  
 # Packaging
-[Building pymeos_cffi][packaging_pymeos_cffi]
-[Building pymeos][packaging_pymeos]
+[Building pymeos_cffi][packaging_pymeos_cffi]  
+[Building pymeos][packaging_pymeos]  
 
 
 [architecture]: https://github.com/MobilityDB/PyMEOS/wiki/PyMEOS-Architecture
