@@ -1,4 +1,4 @@
-This page lists all the things that must be done after a MEOS library update in order to update PyMEOS accordingly:
+This page lists all the things that must be done after a MEOS library update in order to update the `pymeos_cffi` package accordingly:
 - If there has been an API change, start in [Step 1](#1-update-custom-header-file)
 - Otherwise, start in [Step 5](#5-build-package)
 
