@@ -42,9 +42,9 @@ To only generate one of the files, you can pass the flags `--sdist` to generate 
 If you are on a linux machine, you won't be able to upload the generated wheel without converting it first into a manylinux wheel. You can do that using the docker image provided in the docker directory.  
 First, build the image and give it a name:
 ```console
-docker build -t pymeos/builder --no-cached ./docker
+docker build -t pymeos/builder --no-cache ./docker
 ```
-> ⚠️ If you have a previous version of this docker image created, changes in the MEOS repo will go unnoticed and the image won't be recreated. That's why the `--no-cached` flag is necessary in the build command.
+> ⚠️ If you have a previous version of this docker image created, changes in the MEOS repo will go unnoticed and the image won't be recreated. That's why the `--no-cache` flag is necessary in the build command.
 
 Now, run it to generate the wheels:
 ```console
