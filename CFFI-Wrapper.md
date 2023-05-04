@@ -46,7 +46,7 @@ def periodset_timestamps(ps: 'const PeriodSet *', count: int) -> 'TimestampTz *'
     ps_converted = _ffi.cast('const PeriodSet *', ps)
     count = _ffi.cast('int *', count)
     result = _lib.periodset_timestamps(ps_converted, count)
-    return result if result != _ffi.NULL else NoneZ
+    return result if result != _ffi.NULL else None
 # Wrapper with output parameter
 def periodset_timestamps(ps: 'const PeriodSet *') -> "Tuple['TimestampTz *', 'int']":
     ps_converted = _ffi.cast('const PeriodSet *', ps)
